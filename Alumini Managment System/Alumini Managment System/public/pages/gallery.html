@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Alumni Management System</title>
+    <link rel="stylesheet" href="../css/public.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Alumni Portal</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Event Gallery</h1>
+            <p>Memories from our alumni events and reunions</p>
+        </div>
+
+        <div id="galleryList" class="gallery-grid">
+            <div class="loading">Loading gallery...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Alumni Management System. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { app } from '../firebase/config.js';
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const db = getFirestore(app);
+
+        async function loadGallery() {
+            const galleryList = document.getElementById('galleryList');
+            try {
+                const querySnapshot = await getDocs(collection(db, 'gallery'));
+                
+                if (querySnapshot.empty) {
+                    galleryList.innerHTML = '<p class="no-data">No gallery items available at the moment.</p>';
+                    return;
+                }
+
+                galleryList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const item = doc.data();
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'gallery-item';
+                    galleryItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}">
+                        <p>${item.title}</p>
+                    `;
+                    galleryList.appendChild(galleryItem);
+                });
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+                galleryList.innerHTML = '<p class="error">Error loading gallery. Please try again later.</p>';
+            }
+        }
+
+        loadGallery();
+    </script>
+</body>
+</html>

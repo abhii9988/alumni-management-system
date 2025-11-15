@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Alumni Management System</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">Admin Panel</div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <span>📊</span> Overview
+                </a>
+                <a href="#" class="nav-item" data-section="manage-alumni">
+                    <span>👥</span> Manage Alumni
+                </a>
+                <a href="#" class="nav-item" data-section="manage-events">
+                    <span>📅</span> Manage Events
+                </a>
+                <a href="#" class="nav-item" data-section="manage-jobs">
+                    <span>💼</span> Manage Jobs
+                </a>
+                <a href="#" class="nav-item" data-section="manage-gallery">
+                    <span>📸</span> Manage Gallery
+                </a>
+                <a href="#" class="nav-item" data-section="manage-news">
+                    <span>📰</span> Manage News
+                </a>
+            </nav>
+            <button id="adminLogoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="pageTitle">Admin Overview</h1>
+                <div class="user-info">
+                    <span>Admin: <span id="adminEmail">admin@alumni.com</span></span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <section id="overview" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>1,234</h3>
+                            <p>Total Alumni</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>45</h3>
+                            <p>Total Events</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>89</h3>
+                            <p>Job Postings</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>156</h3>
+                            <p>Gallery Items</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h2>Recent Activities</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <!-- <p>New alumni registered: John Smith</p>
+                                <small>2 hours ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <p>Event created: Tech Talk 2024</p>
+                                <small>5 hours ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <p>Job posted: Senior Developer at TechCorp</p>
+                                <small>1 day ago</small>
+                            </div> -->
+                        </div>
+                    </div>
+                </section>
+
+                <section id="manage-alumni" class="section">
+                    <div class="section-header">
+                        <h2>Manage Alumni</h2>
+                        <button class="btn" onclick="showAddAlumniForm()">Add New Alumni</button>
+                    </div>
+                    <div id="addAlumniForm" style="display: none; background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                        <h3>Add New Alumni</h3>
+                        <form id="alumniForm">
+                            <input type="text" placeholder="Name" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="email" placeholder="Email" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Batch" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Department" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <button type="submit" class="btn">Add Alumni</button>
+                            <button type="button" class="btn" onclick="hideAddAlumniForm()" style="background: #ccc; margin-left: 0.5rem;">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="adminAlumniList" class="directory-grid"></div>
+                </section>
+
+                <section id="manage-events" class="section">
+                    <div class="section-header">
+                        <h2>Manage Events</h2>
+                        <button class="btn" onclick="showAddEventForm()">Add New Event</button>
+                    </div>
+                    <div id="addEventForm" style="display: none; background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                        <h3>Add New Event</h3>
+                        <form id="eventForm">
+                            <input type="text" placeholder="Event Title" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="date" placeholder="Date" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Location" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <textarea placeholder="Description" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 100px;"></textarea>
+                            <button type="submit" class="btn">Add Event</button>
+                            <button type="button" class="btn" onclick="hideAddEventForm()" style="background: #ccc; margin-left: 0.5rem;">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="adminEventsList" class="events-grid"></div>
+                </section>
+
+                <section id="manage-jobs" class="section">
+                    <div class="section-header">
+                        <h2>Manage Job Postings</h2>
+                        <button class="btn" onclick="showAddJobForm()">Add New Job</button>
+                    </div>
+                    <div id="addJobForm" style="display: none; background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                        <h3>Add New Job</h3>
+                        <form id="jobForm">
+                            <input type="text" placeholder="Job Title" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Company" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Location" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Job Type" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="text" placeholder="Salary Range" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <button type="submit" class="btn">Add Job</button>
+                            <button type="button" class="btn" onclick="hideAddJobForm()" style="background: #ccc; margin-left: 0.5rem;">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="adminJobsList" class="jobs-grid"></div>
+                </section>
+
+                <section id="manage-gallery" class="section">
+                    <div class="section-header">
+                        <h2>Manage Gallery</h2>
+                        <button class="btn" onclick="alert('Add gallery item feature')">Add Gallery Item</button>
+                    </div>
+                    <div id="adminGalleryList" class="gallery-grid"></div>
+                </section>
+
+                <section id="manage-news" class="section">
+                    <div class="section-header">
+                        <h2>Manage News</h2>
+                        <button class="btn" onclick="showAddNewsForm()">Add News Article</button>
+                    </div>
+                    <div id="addNewsForm" style="display: none; background: white; padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                        <h3>Add News Article</h3>
+                        <form id="newsForm">
+                            <input type="text" placeholder="Article Title" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <input type="date" placeholder="Date" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px;">
+                            <textarea placeholder="Content" required style="display: block; width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 2px solid #e0e0e0; border-radius: 5px; min-height: 150px;"></textarea>
+                            <button type="submit" class="btn">Add News</button>
+                            <button type="button" class="btn" onclick="hideAddNewsForm()" style="background: #ccc; margin-left: 0.5rem;">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="adminNewsList" class="news-grid"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../firebase/config.js"></script>
+    <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

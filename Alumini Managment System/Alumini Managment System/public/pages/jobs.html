@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Alumni Management System</title>
+    <link rel="stylesheet" href="../css/public.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Alumni Portal</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="jobs.html" class="active">Jobs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Job Opportunities</h1>
+            <p>Explore career opportunities from our alumni network</p>
+        </div>
+
+        <div class="search-section">
+            <input type="text" id="searchJobs" placeholder="Search jobs by title, company, or location..." class="search-box">
+        </div>
+
+        <div id="jobsList" class="jobs-grid">
+            <div class="loading">Loading jobs...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Alumni Management System. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { app } from '../firebase/config.js';
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const db = getFirestore(app);
+
+        async function loadJobs() {
+            const jobsList = document.getElementById('jobsList');
+            try {
+                const querySnapshot = await getDocs(collection(db, 'jobs'));
+                
+                if (querySnapshot.empty) {
+                    jobsList.innerHTML = '<p class="no-data">No job openings available at the moment.</p>';
+                    return;
+                }
+
+                jobsList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const job = doc.data();
+                    const jobCard = document.createElement('div');
+                    jobCard.className = 'job-card';
+                    jobCard.innerHTML = `
+                        <h3>${job.title}</h3>
+                        <p><strong>Company:</strong> ${job.company}</p>
+                        <p><strong>Location:</strong> ${job.location}</p>
+                        <p><strong>Type:</strong> ${job.type}</p>
+                        <p><strong>Salary:</strong> ${job.salary}</p>
+                        <button class="btn" onclick="alert('Please login to apply for jobs')">Apply Now</button>
+                    `;
+                    jobsList.appendChild(jobCard);
+                });
+
+                document.getElementById('searchJobs').addEventListener('input', (e) => {
+                    const search = e.target.value.toLowerCase();
+                    document.querySelectorAll('.job-card').forEach(card => {
+                        const text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(search) ? 'block' : 'none';
+                    });
+                });
+            } catch (error) {
+                console.error('Error loading jobs:', error);
+                jobsList.innerHTML = '<p class="error">Error loading jobs. Please try again later.</p>';
+            }
+        }
+
+        loadJobs();
+    </script>
+</body>
+</html>

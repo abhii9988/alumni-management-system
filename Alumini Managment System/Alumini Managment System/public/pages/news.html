@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - Alumni Management System</title>
+    <link rel="stylesheet" href="../css/public.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Alumni Portal</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html" class="active">News</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Latest News</h1>
+            <p>Stay updated with alumni achievements and institution news</p>
+        </div>
+
+        <div id="newsList" class="news-grid">
+            <div class="loading">Loading news...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Alumni Management System. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { app } from '../firebase/config.js';
+        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const db = getFirestore(app);
+
+        async function loadNews() {
+            const newsList = document.getElementById('newsList');
+            try {
+                const q = query(collection(db, 'news'), orderBy('date', 'desc'));
+                const querySnapshot = await getDocs(q);
+                
+                if (querySnapshot.empty) {
+                    newsList.innerHTML = '<p class="no-data">No news available at the moment.</p>';
+                    return;
+                }
+
+                newsList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const news = doc.data();
+                    const newsCard = document.createElement('div');
+                    newsCard.className = 'news-card';
+                    newsCard.innerHTML = `
+                        <h3>${news.title}</h3>
+                        <p class="news-date">${news.date}</p>
+                        <p>${news.content}</p>
+                    `;
+                    newsList.appendChild(newsCard);
+                });
+            } catch (error) {
+                console.error('Error loading news:', error);
+                newsList.innerHTML = '<p class="error">Error loading news. Please try again later.</p>';
+            }
+        }
+
+        loadNews();
+    </script>
+</body>
+</html>

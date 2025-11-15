@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Alumni Management System</title>
+    <link rel="stylesheet" href="../css/public.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Alumni Portal</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Upcoming Events</h1>
+            <p>Join us for exciting alumni events and reunions</p>
+        </div>
+
+        <div id="eventsList" class="events-grid">
+            <div class="loading">Loading events...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Alumni Management System. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        import { app } from '../firebase/config.js';
+        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const db = getFirestore(app);
+
+        async function loadEvents() {
+            const eventsList = document.getElementById('eventsList');
+            try {
+                const q = query(collection(db, 'events'), orderBy('date', 'desc'));
+                const querySnapshot = await getDocs(q);
+                
+                if (querySnapshot.empty) {
+                    eventsList.innerHTML = '<p class="no-data">No events available at the moment.</p>';
+                    return;
+                }
+
+                eventsList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const event = doc.data();
+                    const eventCard = document.createElement('div');
+                    eventCard.className = 'event-card';
+                    eventCard.innerHTML = `
+                        <img src="${event.image || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400'}" alt="${event.title}">
+                        <div class="card-content">
+                            <h3>${event.title}</h3>
+                            <p><strong>📅 Date:</strong> ${event.date}</p>
+                            <p><strong>📍 Location:</strong> ${event.location}</p>
+                            <p>${event.description}</p>
+                            <button class="btn" onclick="alert('Please login to register for events')">Register</button>
+                        </div>
+                    `;
+                    eventsList.appendChild(eventCard);
+                });
+            } catch (error) {
+                console.error('Error loading events:', error);
+                eventsList.innerHTML = '<p class="error">Error loading events. Please try again later.</p>';
+            }
+        }
+
+        loadEvents();
+    </script>
+</body>
+</html>
